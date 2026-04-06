@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snapback Sports — Viral Tweet Builder</title>
+  <meta name="description" content="Drop your sports take. Get the tweet that breaks the internet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --yellow: #F5C800;
+      --black: #111111;
+      --white: #FAFAF7;
+      --gray: #E8E6DC;
+      --mid: #888780;
+      --mono: 'Space Mono', monospace;
+      --pixel: 'Press Start 2P', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--mono);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      border-bottom: 3px solid var(--black);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      background: var(--yellow);
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .logo-text {
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    .header-tag {
+      font-family: var(--pixel);
+      font-size: 7px;
+      color: var(--black);
+      background: var(--black);
+      color: var(--yellow);
+      padding: 6px 10px;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--black);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      border-bottom: 3px solid var(--yellow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(245,200,0,0.06) 39px,
+        rgba(245,200,0,0.06) 40px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 39px,
+        rgba(245,200,0,0.06) 39px,
+        rgba(245,200,0,0.06) 40px
+      );
+    }
+
+    .hero-eyebrow {
+      font-family: var(--pixel);
+      font-size: 7px;
+      color: var(--yellow);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: var(--pixel);
+      font-size: clamp(14px, 3vw, 22px);
+      color: var(--white);
+      line-height: 2;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: #888;
+      line-height: 1.8;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      position: relative;
+    }
+
+    .hero-arrow {
+      font-family: var(--pixel);
+      font-size: 8px;
+      color: var(--yellow);
+      position: relative;
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* MAIN TOOL */
+    .tool-section {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .section-label {
+      font-family: var(--pixel);
+      font-size: 7px;
+      color: var(--mid);
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 1.25rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      resize: vertical;
+      font-size: 14px;
+      font-family: var(--mono);
+      padding: 12px 14px;
+      border: 2px solid var(--black);
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus { border-color: var(--yellow); }
+
+    textarea::placeholder { color: var(--mid); }
+
+    .selects-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 1.25rem;
+    }
+
+    select {
+      width: 100%;
+      font-size: 13px;
+      font-family: var(--mono);
+      padding: 10px 12px;
+      border: 2px solid var(--black);
+      background: var(--white);
+      color: var(--black);
+      height: 42px;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23111' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    select:focus { border-color: var(--yellow); }
+
+    .gen-btn {
+      width: 100%;
+      padding: 16px;
+      font-family: var(--pixel);
+      font-size: 10px;
+      background: var(--yellow);
+      color: var(--black);
+      border: 3px solid var(--black);
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: transform 0.1s, box-shadow 0.1s;
+      box-shadow: 4px 4px 0 var(--black);
+      margin-bottom: 2.5rem;
+    }
+
+    .gen-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--black); }
+    .gen-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--black); }
+    .gen-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--black); }
+
+    /* OUTPUT */
+    .output { display: none; }
+    .output.visible { display: block; }
+
+    .divider {
+      border: none;
+      border-top: 2px solid var(--black);
+      margin-bottom: 2rem;
+    }
+
+    .tweet-card {
+      border: 3px solid var(--black);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--white);
+      box-shadow: 6px 6px 0 var(--black);
+      position: relative;
+    }
+
+    .tweet-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .best-badge {
+      font-family: var(--pixel);
+      font-size: 6px;
+      background: var(--yellow);
+      color: var(--black);
+      padding: 5px 8px;
+      border: 2px solid var(--black);
+    }
+
+    .copy-btn {
+      font-family: var(--pixel);
+      font-size: 6px;
+      padding: 5px 10px;
+      border: 2px solid var(--black);
+      background: transparent;
+      cursor: pointer;
+      color: var(--black);
+      transition: background 0.1s;
+    }
+
+    .copy-btn:hover { background: var(--gray); }
+
+    .tweet-text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--black);
+      white-space: pre-wrap;
+      margin-bottom: 14px;
+    }
+
+    .tweet-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+      color: var(--mid);
+      border-top: 1px solid var(--gray);
+      padding-top: 10px;
+    }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .score-box {
+      border: 2px solid var(--black);
+      padding: 16px 12px;
+      text-align: center;
+      background: var(--white);
+    }
+
+    .score-num {
+      font-family: var(--pixel);
+      font-size: 24px;
+      color: var(--black);
+      display: block;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .score-num.high { color: #1a7a1a; }
+    .score-num.mid-score { color: #b87a00; }
+    .score-num.low { color: #a32d2d; }
+
+    .score-lbl {
+      font-family: var(--pixel);
+      font-size: 6px;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    .triggers-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .triggers-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .trigger-pill {
+      font-family: var(--pixel);
+      font-size: 6px;
+      padding: 6px 10px;
+      border: 2px solid var(--black);
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .breakdown-card {
+      border: 2px solid var(--black);
+      margin-bottom: 1.5rem;
+    }
+
+    .breakdown-head {
+      background: var(--black);
+      color: var(--yellow);
+      font-family: var(--pixel);
+      font-size: 7px;
+      padding: 10px 14px;
+      letter-spacing: 0.1em;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--gray);
+      gap: 16px;
+    }
+
+    .breakdown-row:last-child { border-bottom: none; }
+
+    .breakdown-key {
+      font-family: var(--pixel);
+      font-size: 6px;
+      color: var(--mid);
+      width: 120px;
+      flex-shrink: 0;
+      line-height: 1.8;
+      padding-top: 2px;
+    }
+
+    .breakdown-val {
+      font-size: 13px;
+      color: var(--black);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    .alt-section { margin-bottom: 2rem; }
+
+    .alt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .alt-card {
+      border: 2px solid var(--black);
+      padding: 14px;
+      background: var(--gray);
+    }
+
+    .alt-label {
+      font-family: var(--pixel);
+      font-size: 6px;
+      color: var(--mid);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .alt-text {
+      font-size: 13px;
+      color: var(--black);
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    /* LOADING */
+    .loading-state {
+      text-align: center;
+      padding: 3rem 0;
+      display: none;
+    }
+
+    .loading-state.visible { display: block; }
+
+    .pixel-loader {
+      font-family: var(--pixel);
+      font-size: 8px;
+      color: var(--black);
+      margin-bottom: 1rem;
+    }
+
+    .dots::after {
+      content: '';
+      animation: dots 1.2s steps(4, end) infinite;
+    }
+
+    @keyframes dots {
+      0%   { content: ''; }
+      25%  { content: '.'; }
+      50%  { content: '..'; }
+      75%  { content: '...'; }
+      100% { content: ''; }
+    }
+
+    .pixel-bar-wrap {
+      width: 200px;
+      height: 16px;
+      border: 2px solid var(--black);
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .pixel-bar-fill {
+      height: 100%;
+      background: var(--yellow);
+      animation: fillbar 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes fillbar {
+      from { width: 20%; }
+      to { width: 95%; }
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 3px solid var(--black);
+      background: var(--black);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--pixel);
+      font-size: 8px;
+      color: var(--yellow);
+      margin-bottom: 10px;
+    }
+
+    .footer-sub {
+      font-size: 11px;
+      color: var(--mid);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 560px) {
+      .selects-row { grid-template-columns: 1fr; }
+      .scores-grid { grid-template-columns: repeat(3, 1fr); }
+      .alt-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 12px; }
+      .breakdown-row { flex-direction: column; gap: 6px; }
+      .breakdown-val { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a class="logo" href="#">
+      <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" fill="#F5C800"/>
+        <path d="M6 22C6 22 10 12 18 12C26 12 30 16 30 20C30 22 28 24 24 24H8C6.9 24 6 23.1 6 22Z" fill="white" stroke="#111" stroke-width="2"/>
+        <path d="M6 22H28" stroke="#111" stroke-width="1.5"/>
+        <rect x="22" y="21" width="2" height="1" fill="#111"/>
+        <rect x="24" y="21" width="2" height="1" fill="#111"/>
+        <rect x="26" y="21" width="2" height="1" fill="#111"/>
+        <path d="M6 22L4 26H10L12 22" fill="#111"/>
+      </svg>
+      <span class="logo-text">SNAPBACK<br>SPORTS</span>
+    </a>
+    <div class="header-tag">VIRAL TWEET BUILDER</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">POWERED BY AI</p>
+    <h1>Drop your take.<br><span>Get the tweet</span> that<br>breaks the internet.</h1>
+    <p class="hero-sub">Paste any sports opinion. We'll write the best version, score its virality, and tell you exactly why it'll pop.</p>
+    <p class="hero-arrow">▼ ▼ ▼</p>
+  </section>
+
+  <!-- TOOL -->
+  <main class="tool-section">
+
+    <div class="field-group">
+      <div class="section-label">YOUR TAKE OR TOPIC</div>
+      <textarea id="topic" placeholder="e.g. LeBron is a better teammate than Jordan ever was. Or: the NBA refs are ruining the playoffs."></textarea>
+    </div>
+
+    <div class="selects-row">
+      <div>
+        <div class="section-label">TONE</div>
+        <select id="tone">
+          <option value="hot take">Hot take</option>
+          <option value="analytical">Analytical</option>
+          <option value="funny / absurd">Funny / absurd</option>
+          <option value="fan rage">Fan rage</option>
+          <option value="respectful debate">Respectful debate</option>
+        </select>
+      </div>
+      <div>
+        <div class="section-label">PLATFORM</div>
+        <select id="platform">
+          <option value="X (Twitter)">X / Twitter</option>
+          <option value="Instagram caption">Instagram caption</option>
+          <option value="Snapchat">Snapchat</option>
+          <option value="TikTok caption">TikTok caption</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="gen-btn" id="genBtn" onclick="generate()">GENERATE VIRAL TWEET</button>
+
+    <!-- LOADING -->
+    <div class="loading-state" id="loading">
+      <p class="pixel-loader">ANALYZING VIRALITY<span class="dots"></span></p>
+      <div class="pixel-bar-wrap"><div class="pixel-bar-fill"></div></div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="output" id="output">
+      <hr class="divider" />
+
+      <div class="tweet-card">
+        <div class="tweet-card-header">
+          <span class="best-badge">BEST VERSION</span>
+          <button class="copy-btn" onclick="copyTweet()">COPY TWEET</button>
+        </div>
+        <div class="tweet-text" id="tweetText"></div>
+        <div class="tweet-meta">
+          <span id="charCount"></span>
+          <span id="postTime"></span>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-bottom:10px;">VIRALITY SCORES</div>
+      <div class="scores-grid">
+        <div class="score-box">
+          <span class="score-num" id="hookScore">—</span>
+          <span class="score-lbl">HOOK<br>SCORE</span>
+        </div>
+        <div class="score-box">
+          <span class="score-num" id="rtScore">—</span>
+          <span class="score-lbl">RT<br>POTENTIAL</span>
+        </div>
+        <div class="score-box">
+          <span class="score-num" id="replyScore">—</span>
+          <span class="score-lbl">REPLY<br>BAIT</span>
+        </div>
+      </div>
+
+      <div class="triggers-wrap">
+        <div class="section-label">ENGAGEMENT TRIGGERS</div>
+        <div class="triggers-list" id="triggers"></div>
+      </div>
+
+      <div class="breakdown-card">
+        <div class="breakdown-head">WHY THIS WORKS</div>
+        <div id="whyList"></div>
+      </div>
+
+      <div class="alt-section">
+        <div class="section-label">2 ALT VERSIONS</div>
+        <div class="alt-grid" id="altTweets"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-logo">SNAPBACK SPORTS</p>
+    <p class="footer-sub">Built by Isaac Braverman &middot; Powered by Claude AI</p>
+  </footer>
+
+  <script>
+    async function generate() {
+      const topic = document.getElementById('topic').value.trim();
+      if (!topic) { document.getElementById('topic').focus(); return; }
+
+      const tone = document.getElementById('tone').value;
+      const platform = document.getElementById('platform').value;
+      const btn = document.getElementById('genBtn');
+
+      btn.disabled = true;
+      btn.textContent = 'GENERATING...';
+      document.getElementById('output').classList.remove('visible');
+      document.getElementById('loading').classList.add('visible');
+
+      const prompt = `You are an expert sports social media strategist who deeply understands what makes sports content go viral on ${platform}.
+
+A user wants to post about this topic/take: "${topic}"
+Tone: ${tone}
+
+Return ONLY a valid JSON object. No markdown, no backticks, no extra text. Schema:
+
+{
+  "tweet": "the best single tweet/post (max 260 chars for X, longer ok for IG/TikTok captions). No hashtags unless they genuinely add value.",
+  "hook_score": <integer 1-100>,
+  "rt_potential": <integer 1-100>,
+  "reply_bait": <integer 1-100>,
+  "best_time": "specific best time window to post (day + time range, be concrete)",
+  "triggers": ["3-5 short engagement trigger labels e.g. 'unpopular opinion', 'stat bomb', 'nostalgia pull'"],
+  "why": [
+    {"label": "Opening hook", "value": "one sentence on what makes the hook work"},
+    {"label": "Controversy angle", "value": "one sentence"},
+    {"label": "Who replies", "value": "describe who replies and why"},
+    {"label": "Weak spot", "value": "one honest weakness of this tweet"}
+  ],
+  "alt1_label": "short label for alt 1 (e.g. 'Softer take')",
+  "alt1": "alt tweet version 1",
+  "alt2_label": "short label for alt 2 (e.g. 'More absurd')",
+  "alt2": "alt tweet version 2"
+}`;
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+
+        const data = await res.json();
+        const raw = data.content.map(b => b.text || '').join('');
+        const clean = raw.replace(/```json|```/g, '').trim();
+        const d = JSON.parse(clean);
+
+        document.getElementById('tweetText').textContent = d.tweet;
+        document.getElementById('charCount').textContent = d.tweet.length + ' chars';
+        document.getElementById('postTime').textContent = 'Best time: ' + d.best_time;
+
+        const setScore = (id, val) => {
+          const el = document.getElementById(id);
+          el.textContent = val;
+          el.className = 'score-num ' + (val >= 80 ? 'high' : val >= 55 ? 'mid-score' : 'low');
+        };
+        setScore('hookScore', d.hook_score);
+        setScore('rtScore', d.rt_potential);
+        setScore('replyScore', d.reply_bait);
+
+        document.getElementById('triggers').innerHTML =
+          d.triggers.map(t => `<span class="trigger-pill">${t}</span>`).join('');
+
+        document.getElementById('whyList').innerHTML =
+          d.why.map(w => `
+            <div class="breakdown-row">
+              <span class="breakdown-key">${w.label}</span>
+              <span class="breakdown-val">${w.value}</span>
+            </div>`).join('');
+
+        document.getElementById('altTweets').innerHTML = `
+          <div class="alt-card">
+            <span class="alt-label">${d.alt1_label}</span>
+            <p class="alt-text">${d.alt1}</p>
+          </div>
+          <div class="alt-card">
+            <span class="alt-label">${d.alt2_label}</span>
+            <p class="alt-text">${d.alt2}</p>
+          </div>`;
+
+        document.getElementById('output').classList.add('visible');
+        document.getElementById('output').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      } catch(e) {
+        alert('Something went wrong. Check your connection and try again.');
+      }
+
+      document.getElementById('loading').classList.remove('visible');
+      btn.disabled = false;
+      btn.textContent = 'GENERATE VIRAL TWEET';
+    }
+
+    function copyTweet() {
+      const t = document.getElementById('tweetText').textContent;
+      navigator.clipboard.writeText(t).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'COPIED!';
+        setTimeout(() => btn.textContent = 'COPY TWEET', 1500);
+      });
+    }
+
+    document.getElementById('topic').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) generate();
+    });
+  </script>
+
+</body>
+</html>
